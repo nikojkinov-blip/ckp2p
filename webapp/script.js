@@ -1,34 +1,39 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-// Получаем данные пользователя из Телеграма
-const user = tg.initDataUnsafe?.user;
+// 1. Берем ID из URL (бот передает его в ссылке)
+const urlParams = new URLSearchParams(window.location.search);
+let userId = urlParams.get('user_id');
 
-if (user) {
-    document.getElementById('user-name').textContent = `${user.first_name}`;
+// 2. Если в URL нет, пробуем взять из Telegram
+if (!userId && tg.initDataUnsafe?.user?.id) {
+    userId = tg.initDataUnsafe.user.id;
+}
+
+console.log("ID пользователя:", userId);
+
+if (userId) {
+    document.getElementById('user-name').textContent = `ID: ${userId}`;
     
-    // Запрашиваем данные у бота на Render
-    fetch(`https://ckp2p.onrender.com/api/user?user_id=${user.id}`)
+    // 3. Стучимся на Render
+    fetch(`https://ckp2p.onrender.com/api/user?user_id=${userId}`)
         .then(res => res.json())
         .then(data => {
             if (data.status === 'not_found') {
-                document.getElementById('user-status').textContent = "Нет в базе";
+                document.getElementById('user-status').textContent = "Нажми /start в боте";
                 return;
             }
             
-            // Обновляем статус
             const statusText = document.getElementById('user-status');
             if (data.status === 'active') {
                 statusText.textContent = `Тариф: ${data.tariff.toUpperCase()}`;
                 statusText.style.color = "var(--success)";
                 
-                // Заполняем прогресс
                 document.getElementById('progress-fill').style.width = `${data.progress}%`;
                 document.getElementById('progress-percent').textContent = `${data.progress}%`;
                 
-                // Открываем модули
                 document.querySelectorAll('#tab-lessons .glass-card').forEach((card, i) => {
-                    if (i < 2) { // Пока открываем только 2 модуля
+                    if (i < 2) {
                         card.classList.remove('locked');
                         card.querySelector('.icon').textContent = '📖';
                     }
@@ -40,14 +45,13 @@ if (user) {
         })
         .catch(err => {
             console.error("Ошибка API:", err);
-            document.getElementById('user-status').textContent = "Ошибка сервера (API выключен)";
+            document.getElementById('user-status').textContent = "Сервер спит, подожди 30 сек";
         });
 } else {
     document.getElementById('user-name').textContent = "Гость";
-    document.getElementById('user-status').textContent = "Нет данных";
+    document.getElementById('user-status').textContent = "Открой через бота";
 }
 
-// Логика переключения вкладок
 function openTab(tabName, btn) {
     document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
@@ -55,7 +59,6 @@ function openTab(tabName, btn) {
     btn.classList.add('active');
 }
 
-// Связь с куратором (пока заглушка)
 function contactCurator() {
     tg.showAlert("Тут будет чат с куратором");
 }
