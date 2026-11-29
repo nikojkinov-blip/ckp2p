@@ -8,8 +8,9 @@ import datetime
 
 router = Router()
 
-def get_main_keyboard():
-    web_app = WebAppInfo(url="https://fabulous-madeleine-e42e34.netlify.app") 
+# Передаем user_id прямо в ссылку Mini App
+def get_main_keyboard(user_id):
+    web_app = WebAppInfo(url=f"https://fabulous-madeleine-e42e34.netlify.app?user_id={user_id}") 
     return types.ReplyKeyboardMarkup(
         keyboard=[
             [types.KeyboardButton(text="📚 Чек-лист"), types.KeyboardButton(text="👤 Профиль")],
@@ -33,7 +34,7 @@ async def start_cmd(message: types.Message):
         "Ты в боте <b>ckP2P</b> 👋\n"
         "Учу P2P-арбитражу без карт. Только реальные связки и математика.\n\n"
         "Выбери действие:",
-        reply_markup=get_main_keyboard(),
+        reply_markup=get_main_keyboard(message.from_user.id),
         parse_mode="HTML"
     )
 
@@ -184,9 +185,8 @@ async def back_tariffs(callback: types.CallbackQuery):
 
 @router.message(F.text == "⬅️ Меню")
 async def back_to_menu(message: types.Message):
-    await message.answer("Главное меню:", reply_markup=get_main_keyboard())
+    await message.answer("Главное меню:", reply_markup=get_main_keyboard(message.from_user.id))
 
-# ==================== /activate С ГЕНЕРАЦИЕЙ ССЫЛКИ ====================
 @router.message(Command("activate"))
 async def cmd_activate(message: types.Message, bot: Bot):
     if message.from_user.id != ADMIN_ID:
@@ -207,7 +207,6 @@ async def cmd_activate(message: types.Message, bot: Bot):
     
     if group_id:
         try:
-            # Генерируем одноразовую ссылку
             link_obj = await bot.create_chat_invite_link(
                 chat_id=group_id,
                 member_limit=1,
