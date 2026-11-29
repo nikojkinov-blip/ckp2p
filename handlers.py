@@ -10,7 +10,7 @@ router = Router()
 
 # Передаем user_id прямо в ссылку Mini App
 def get_main_keyboard(user_id):
-    web_app = WebAppInfo(url=f"https://fabulous-madeleine-e42e34.netlify.app?user_id={user_id}") 
+    web_app = WebAppInfo(url=f"https://glowing-faun-edf642.netlify.app?user_id={user_id}") 
     return types.ReplyKeyboardMarkup(
         keyboard=[
             [types.KeyboardButton(text="📚 Чек-лист"), types.KeyboardButton(text="👤 Профиль")],
