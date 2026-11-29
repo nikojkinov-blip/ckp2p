@@ -1,0 +1,25 @@
+:root{--bg:#050505;--card:rgba(20,20,20,0.7);--primary:#00ffff;--primary-dark:#008b8b;--text:#fff;--muted:#888;--success:#00ff88;--danger:#ff4d4d}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif}
+body{background:var(--bg);color:var(--text);background-image:radial-gradient(circle at top right,rgba(0,255,255,.15),transparent 50%),radial-gradient(circle at bottom left,rgba(138,43,226,.1),transparent 50%);min-height:100vh}
+.app-container{padding:20px;max-width:480px;margin:0 auto;padding-bottom:40px}
+.profile-header{display:flex;align-items:center;gap:15px;margin-bottom:25px}
+.avatar{width:50px;height:50px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#000;font-size:20px;box-shadow:0 0 15px rgba(0,255,255,.4)}
+.user-details{display:flex;flex-direction:column}
+.name{font-size:18px;font-weight:bold}
+.status-text{font-size:12px;color:var(--danger)}
+.glass-card{background:var(--card);border:1px solid rgba(255,255,255,.05);border-radius:16px;padding:16px;margin-bottom:15px;backdrop-filter:blur(10px);display:flex;align-items:center;gap:15px}
+.progress-card{flex-direction:column;align-items:stretch;gap:10px}
+.progress-info{display:flex;justify-content:space-between;font-size:14px;font-weight:bold}
+.progress-bar{height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--primary-dark),var(--primary));transition:.5s;box-shadow:0 0 10px var(--primary)}
+.tabs{display:flex;gap:10px;margin-bottom:20px;overflow-x:auto}
+.tab{flex:1;background:var(--card);border:1px solid rgba(255,255,255,.05);color:var(--muted);padding:12px;border-radius:12px;font-weight:600;font-size:13px;cursor:pointer;transition:.3s;white-space:nowrap}
+.tab.active{background:rgba(0,255,255,.1);border-color:var(--primary);color:var(--primary)}
+.tab-content{display:none;flex-direction:column;gap:12px}
+.tab-content.active{display:flex}
+.locked{opacity:.6}
+.icon{font-size:24px;background:rgba(255,255,255,.05);width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:12px}
+.info h3{font-size:15px;margin-bottom:4px}
+.info p{font-size:12px;color:var(--muted)}
+.btn-primary{width:100%;padding:14px;background:var(--primary);color:#000;border:none;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer}
+.alert-card{background:rgba(255,165,0,.1);color:#ffa500;font-size:13px;border:1px solid rgba(255,165,0,.2)}
